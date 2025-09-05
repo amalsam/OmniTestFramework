@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="OmniTestSuite" parallel="methods" thread-count="2">
+    
+    <listeners>
+        <listener class-name="com.companyname.omnitest.listeners.TestListener"/>
+    </listeners>
+    
+    <test name="WebTests">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.companyname.omnitest.tests.web.LoginTest"/>
+        </classes>
+    </test>
+    
+</suite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite parallel="classes" name="Suite">
+  <test name="Test">
+    <classes>
+      <class name="com.companyname.omnitest.tests.api.ProductApiTest"/>
+      <class name="com.companyname.omnitest.tests.web.LoginTest"/>
+      <class name="com.companyname.omnitest.tests.api.ApiOnlyBaseTest"/>
+    </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->

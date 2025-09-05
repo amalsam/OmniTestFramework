@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="OmniTestAPISuite" parallel="methods" thread-count="2">
+    
+    <listeners>
+        <listener class-name="com.companyname.omnitest.listeners.TestListener"/>
+    </listeners>
+    
+    <test name="APITests">
+        <classes>
+            <class name="com.companyname.omnitest.tests.api.ProductApiTest"/>
+        </classes>
+    </test>
+    
+</suite>
