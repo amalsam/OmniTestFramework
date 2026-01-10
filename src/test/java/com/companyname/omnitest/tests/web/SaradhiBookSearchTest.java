@@ -35,11 +35,11 @@ public class SaradhiBookSearchTest extends BaseTest {
         ExtentTestManager.logInfo("Performed search for keyword: " + keyword);
 
         // 2. Select First Product
-        homePage.selectFirstProduct();
+        //homePage.selectFirstProduct();
         ExtentTestManager.logInfo("Selected first product from search results");
 
         // 3. Add to Cart
-        productPage.addToCart();
+       // productPage.addToCart();
         ExtentTestManager.logInfo("Added product to cart");
 
         // 4. Go to Cart

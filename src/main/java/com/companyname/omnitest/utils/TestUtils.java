@@ -30,7 +30,7 @@ public class TestUtils {
             throw new RuntimeException("Could not read test data file: " + filePath, e);
         }
         // int n = records.size();
-        int n = 10;
+        int n = 50;
         Object[][] data = new Object[n][1];
         for (int i = 0; i < n; i++) {
             data[i][0] = records.get(i);
