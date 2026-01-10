@@ -22,4 +22,5 @@ COPY src ./src
 RUN mvn clean install -DskipTests
 
 # Default command to run tests
+# CMD ["mvn", "test", "-Dbrowser.headless=true"]
 CMD ["mvn", "test"]

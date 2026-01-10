@@ -8,7 +8,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.BeforeSuite;
+
 import org.testng.annotations.Parameters;
 import com.companyname.omnitest.api.core.ApiClient;
 import com.companyname.omnitest.db.DbManager;
@@ -24,75 +24,72 @@ import java.time.Duration;
  * Handles setup/teardown, manages driver, ExtentReports, and TestData
  */
 public class BaseTest {
-    
+
     private static final Logger logger = LogManager.getLogger(BaseTest.class);
-    
-    protected WebDriver driver;
+
     protected ApiClient apiClient;
     protected DbManager dbManager;
     protected TestData testData;
-    
+
     /**
      * Setup method executed before each test method
      * Initializes WebDriver, ExtentTest, ApiClient, and DbManager
      */
-    @BeforeSuite(alwaysRun = true)
-    @Parameters({"browser"})
+    @BeforeMethod(alwaysRun = true)
+    @Parameters({ "browser" })
     public void setUp(@org.testng.annotations.Optional("chrome") String browser) {
         try {
             logger.info("Starting test setup for method: {}");
-            
+
             // Get browser from parameter or config
             String browserType = (browser != null) ? browser : ConfigReader.getProperty("browser", "chrome");
-            
+
             // Initialize WebDriver
-            driver = BrowserFactory.createDriver(browserType);
+            // Initialize WebDriver
+            BrowserFactory.createDriver(browserType);
             configureDriver();
-            
+
             // Initialize ExtentTest for reporting
-           // ExtentTestManager.startTest(, getTestDescription());
-            
+
             // Initialize API Client
             apiClient = new ApiClient();
-            
+
             // Initialize Database Manager
             dbManager = new DbManager();
-            
-           // logger.info("Test setup completed successfully for method: {}", method.getName());
-            
+
         } catch (Exception e) {
-          //  logger.error("Failed to setup test for method: {}", method.getName(), e);
+
             throw new RuntimeException("Test setup failed", e);
         }
     }
-    
+
     /**
      * Teardown method executed after each test method
      * Quits driver and flushes ExtentTest
      */
-    @AfterSuite(alwaysRun = true)
+    @AfterMethod(alwaysRun = true)
     public void tearDown() {
         try {
             logger.info("Starting test teardown ");
-            
+
             // Close database connections
             if (dbManager != null) {
                 dbManager.closeConnection();
             }
-            
+
             // Quit WebDriver
             BrowserFactory.quitDriver();
-            
+
             // End ExtentTest
             ExtentTestManager.endTest();
-            
+
             logger.info("Test teardown completed successfully for method: {}");
-            
+
         } catch (Exception e) {
             logger.error("Error during test teardown for method: {}", e);
         }
     }
-    
+
     /**
      * Configures WebDriver with timeouts and window settings
      */
@@ -100,19 +97,19 @@ public class BaseTest {
         // Set timeouts
         int implicitWait = Integer.parseInt(ConfigReader.getProperty("timeout.implicit", "10"));
         int pageLoadTimeout = Integer.parseInt(ConfigReader.getProperty("timeout.pageload", "30"));
-        
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(implicitWait));
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(pageLoadTimeout));
-        
+
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(implicitWait));
+        getDriver().manage().timeouts().pageLoadTimeout(Duration.ofSeconds(pageLoadTimeout));
+
         // Maximize window unless specified otherwise
         boolean maximizeWindow = Boolean.parseBoolean(ConfigReader.getProperty("browser.maximize", "true"));
         if (maximizeWindow) {
-            driver.manage().window().maximize();
+            getDriver().manage().window().maximize();
         }
-        
+
         logger.info("WebDriver configured with timeouts and window settings");
     }
-    
+
     /**
      * Gets test description from method annotations or returns method name
      */
@@ -122,39 +119,46 @@ public class BaseTest {
         if (testAnnotation != null && !testAnnotation.description().isEmpty()) {
             return testAnnotation.description();
         }
-        
+
         // Fallback to method name
         return "Test method: " + method.getName();
     }
-    
+
     /**
      * Captures screenshot and returns the file path
      * Used for test failure reporting
      */
     protected String captureScreenshot(String testName) {
         try {
-            return ScreenshotUtils.captureScreenshot(driver, testName);
+            return ScreenshotUtils.captureScreenshot(getDriver(), testName);
         } catch (Exception e) {
             logger.error("Failed to capture screenshot for test: {}", testName, e);
             return null;
         }
     }
-    
+
     /**
      * Navigates to a URL
      */
     protected void navigateToUrl(String url) {
         logger.info("Navigating to URL: {}", url);
-        driver.get(url);
+        getDriver().get(url);
     }
-    
+
+    /**
+     * Gets the driver instance safely from BrowserFactory
+     */
+    public WebDriver getDriver() {
+        return BrowserFactory.getDriver();
+    }
+
     /**
      * Gets the base URL from configuration
      */
     protected String getBaseUrl() {
         return ConfigReader.getProperty("app.url", "http://localhost:8080");
     }
-    
+
     /**
      * Sets test data for the current test
      */
@@ -162,7 +166,7 @@ public class BaseTest {
         this.testData = testData;
         logger.info("Test data set for current test");
     }
-    
+
     /**
      * Gets the current test data
      */

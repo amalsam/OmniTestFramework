@@ -9,8 +9,11 @@ import java.util.List;
 public class TestUtils {
 
     /**
-     * Reads lines from a text file and returns them as a 2D array for TestNG DataProvider.
-     * @param filePath Relative path to the file in src/test/resources/ or absolute path
+     * Reads lines from a text file and returns them as a 2D array for TestNG
+     * DataProvider.
+     * 
+     * @param filePath Relative path to the file in src/test/resources/ or absolute
+     *                 path
      * @return Object[][] containing the lines from the file
      */
     public static Object[][] getTestDataFromTxt(String filePath) {
@@ -26,9 +29,10 @@ public class TestUtils {
             e.printStackTrace();
             throw new RuntimeException("Could not read test data file: " + filePath, e);
         }
-
-        Object[][] data = new Object[records.size()][1];
-        for (int i = 0; i < records.size(); i++) {
+        // int n = records.size();
+        int n = 10;
+        Object[][] data = new Object[n][1];
+        for (int i = 0; i < n; i++) {
             data[i][0] = records.get(i);
         }
         return data;

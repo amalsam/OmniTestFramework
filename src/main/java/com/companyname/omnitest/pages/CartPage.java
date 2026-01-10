@@ -1,5 +1,6 @@
 package com.companyname.omnitest.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -35,7 +36,9 @@ public class CartPage {
     public void removeItem() {
         try {
             if (!removeButtons.isEmpty()) {
-                WebElement btn = removeButtons.get(0);
+				WebElement btn = driver.findElement(
+						 By.cssSelector("button.text-red-500, button[aria-label='Remove']")
+						);
                 wait.until(ExpectedConditions.elementToBeClickable(btn));
                 btn.click();
                 logger.info("Clicked remove item from cart");

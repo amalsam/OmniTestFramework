@@ -2,9 +2,9 @@ name: Java CI with Maven and Selenium
 
 on:
   push:
-    branches: [ main ]
+    branches: [ bookstore-automation ]
   pull_request:
-    branches: [ main ]
+    branches: [ bookstore-automation ]
 
 jobs:
   test:
@@ -29,7 +29,14 @@ jobs:
         java-version: '11'
 
     - name: Build with Maven
-      run: mvn clean install -DskipTests
+      run: mvn clean install -DskipTests -Dbrowser.headless=true
 
     - name: Run tests
-      run: mvn test
+      run: mvn test -Dbrowser.headless=true
+
+    - name: Upload Extent Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: extent-report
+        path: test-output/html-report/
