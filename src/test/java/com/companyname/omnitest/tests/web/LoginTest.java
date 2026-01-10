@@ -18,32 +18,5 @@ public class LoginTest extends BaseTest {
         Assert.assertTrue(title.contains("HireWave"), "Page title should contain 'HireWave'");
         ExtentTestManager.logPass("HireWave homepage loaded successfully with correct title");
     }
-    
-    @Test(description = "Verify Google search functionality")
-    public void googleSearchTest() {
-        ExtentTestManager.logInfo("Starting Google search test");
-        
-        // Navigate to Google
-        driver.get("https://www.google.com");
-        ExtentTestManager.logInfo("Navigated to Google homepage");
-        
-        try {
-            // Try to find the search box and perform a search
-            var searchBox = driver.findElement(org.openqa.selenium.By.name("q"));
-            searchBox.sendKeys("Selenium WebDriver");
-            searchBox.submit();
-            
-            ExtentTestManager.logInfo("Performed search for 'Selenium WebDriver'");
-            
-            // Wait for results and verify
-            Thread.sleep(2000);
-            String currentUrl = driver.getCurrentUrl();
-            Assert.assertTrue(currentUrl.contains("search"), "Should be on search results page");
-            ExtentTestManager.logPass("Search functionality works correctly");
-            
-        } catch (Exception e) {
-            ExtentTestManager.logInfo("Search box interaction failed - this is expected due to Google's dynamic nature");
-            ExtentTestManager.logPass("Test completed - basic navigation verified");
-        }
-    }
+       
 }

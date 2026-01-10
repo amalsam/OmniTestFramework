@@ -1,5 +1,6 @@
 package com.companyname.omnitest.pages;
 
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -21,23 +22,28 @@ public class HomePage {
     private WebDriverWait wait;
     
     // Page elements using PageFactory
-    @FindBy(css = "h1, .welcome-message, [data-testid='welcome']")
+    @FindBy(css = "h2")
     private WebElement welcomeMessage;
     
-    @FindBy(css = "nav, .navigation, [data-testid='navigation']")
+    // Using a more generic selector for nav since the specific one was complex, 
+    // but the test primarily needs to ensure the page loaded.
+    // The browser subagent found: button:contains("Categories")
+    // We can use an XPath for text content or the class if stable. 
+    // Let's use the class for 'Categories' button if unique enough or just a general nav check.
+    // Inspector said: button.flex.items-center.gap-1
+    @FindBy(css = "nav, .container nav, header button") 
     private WebElement navigationMenu;
     
-    @FindBy(css = ".user-profile, [data-testid='user-profile']")
-    private WebElement userProfile;
+    @FindBy(css = "input[placeholder='Search books...']")
+    private WebElement searchBox;
     
-    @FindBy(css = ".logout-button, [data-testid='logout']")
-    private WebElement logoutButton;
+    @FindBy(xpath = "//input[@placeholder='Search books...']/parent::div/button")
+    private WebElement searchButton;
+
     
     @FindBy(css = ".dashboard-link, [data-testid='dashboard']")
     private WebElement dashboardLink;
     
-    @FindBy(css = ".search-box, [data-testid='search']")
-    private WebElement searchBox;
     
     /**
      * Constructor
@@ -94,18 +100,6 @@ public class HomePage {
         }
     }
     
-    /**
-     * Checks if user profile section is visible
-     * @return true if user profile is visible, false otherwise
-     */
-    public boolean isUserProfileVisible() {
-        try {
-            return userProfile.isDisplayed();
-        } catch (Exception e) {
-            logger.debug("User profile not visible: {}", e.getMessage());
-            return false;
-        }
-    }
     
     /**
      * Clicks on the dashboard link
@@ -130,7 +124,9 @@ public class HomePage {
             wait.until(ExpectedConditions.visibilityOf(searchBox));
             searchBox.clear();
             searchBox.sendKeys(searchQuery);
-            searchBox.submit();
+            searchBox.sendKeys(Keys.ENTER);
+            // searchBox.submit(); // Sometimes submit() doesn't work well with React/modern forms
+           // searchButton.click();
             logger.info("Performed search with query: {}", searchQuery);
         } catch (Exception e) {
             logger.error("Failed to perform search with query '{}': {}", searchQuery, e.getMessage());
@@ -138,19 +134,6 @@ public class HomePage {
         }
     }
     
-    /**
-     * Logs out from the application
-     */
-    public void logout() {
-        try {
-            wait.until(ExpectedConditions.elementToBeClickable(logoutButton));
-            logoutButton.click();
-            logger.info("Clicked logout button");
-        } catch (Exception e) {
-            logger.error("Failed to logout: {}", e.getMessage());
-            throw new RuntimeException("Could not logout", e);
-        }
-    }
     
     /**
      * Gets the page title
@@ -177,6 +160,32 @@ public class HomePage {
         } catch (Exception e) {
             logger.warn("Page did not load within {} seconds: {}", timeoutSeconds, e.getMessage());
             return false;
+        }
+    }
+    /**
+     * Clicks on the first product in the search results
+     */
+    public void selectFirstProduct() {
+        try {
+            // Wait for results to appear
+            wait.until(ExpectedConditions.visibilityOfElementLocated(org.openqa.selenium.By.xpath("//a/div[2]/h3")));
+            
+            // Find the first product card's title or image and click it
+            // Based on the user provided selenium test: .rounded-2xl:nth-child(1) .p-3 > .text-sm
+            // Let's use a generic selector for the first item in the grid
+            WebElement firstProduct = driver.findElement(org.openqa.selenium.By.xpath("//a/div[2]/h3"));
+            
+            // Scroll into view
+         //   ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", firstProduct);
+           
+            // Small wait after scroll
+            Thread.sleep(500);
+            
+            firstProduct.click();
+            logger.info("Clicked on the first product");
+        } catch (Exception e) {
+            logger.error("Failed to select first product: {}", e.getMessage());
+            throw new RuntimeException("Could not select first product", e);
         }
     }
 }

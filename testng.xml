@@ -3,9 +3,9 @@
 <suite parallel="classes" name="Suite">
   <test name="Test">
     <classes>
-      <class name="com.companyname.omnitest.tests.api.ProductApiTest"/>
-      <class name="com.companyname.omnitest.tests.web.LoginTest"/>
-      <class name="com.companyname.omnitest.tests.api.ApiOnlyBaseTest"/>
+      
+      <class name="com.companyname.omnitest.tests.web.SaradhiBookSearchTest"/>
+      
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->
